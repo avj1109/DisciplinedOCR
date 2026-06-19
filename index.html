@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disciplined Vision Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Google Sans', sans-serif;
+        }
+
+        /* Subtle animated gradient glow for the main header text, matching Gemini's branding signature */
+        .gemini-gradient {
+            background: linear-gradient(74deg, #4285f4 0%, #9b51e0 50%, #e91e63 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Standard custom scrollbar adjustments for sleek panels */
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #131314;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3c4043;
+            border-radius: 99px;
+        }
+    </style>
+</head>
+<body class="bg-[#131314] text-[#e3e3e3] min-h-screen flex overflow-hidden">
+
+    <aside class="w-68 bg-[#1e1f20] border-r border-[#2f3133] hidden md:flex flex-col justify-between p-4 flex-shrink-0">
+        <div class="space-y-6">
+            <div class="flex items-center space-x-3 px-2 py-2">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-[#1a73e8] to-[#9b51e0] flex items-center justify-center shadow-lg shadow-[#1a73e8]/20">
+                    <svg class="w-4 h-4 text-white animate-pulse" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L14.85 9.15L22 12L14.85 14.85L12 22L9.15 14.85L2 12L9.15 9.15L12 2Z"/></svg>
+                </div>
+                <span class="font-bold text-lg text-white tracking-tight">Vision Engine</span>
+            </div>
+
+            <div class="space-y-1">
+                <button class="w-full bg-[#2a2b2d] hover:bg-[#333537] text-white font-medium text-sm py-2.5 px-4 rounded-full flex items-center space-x-3 transition-colors">
+                    <svg class="w-4 h-4 text-[#80b9ff]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                    <span>New Session</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="border-t border-[#2f3133] pt-4 px-2 flex items-center justify-between text-xs text-[#c4c7c5]">
+            <div class="flex items-center space-x-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                <span class="font-medium">100% Local Thread</span>
+            </div>
+            <span class="font-mono text-[10px] bg-[#2a2b2d] px-2 py-0.5 rounded text-slate-400">v2.4</span>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col min-w-0 bg-[#131314]">
+        
+        <header class="h-16 border-b border-[#2f3133] px-6 flex justify-between items-center bg-[#131314]/80 backdrop-blur-md">
+            <div class="flex items-center space-x-3 md:hidden">
+                <div class="w-7 h-7 rounded-full bg-gradient-to-tr from-[#1a73e8] to-[#9b51e0] flex items-center justify-center">
+                    <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L14.85 9.15L22 12L14.85 14.85L12 22L9.15 14.85L2 12L9.15 9.15L12 2Z"/></svg>
+                </div>
+                <h1 class="text-sm font-bold tracking-tight text-white">Vision Studio</h1>
+            </div>
+            <div class="hidden md:block text-xs font-semibold text-[#c4c7c5] tracking-wider uppercase">Adaptive Document Sandbox</div>
+            
+            <div class="w-8 h-8 rounded-full bg-[#3c4043] border border-[#5f6368] flex items-center justify-center text-xs font-bold text-white shadow-inner">
+                UI
+            </div>
+        </header>
+
+        <div class="flex-1 overflow-hidden p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 max-w-7xl w-full mx-auto">
+            
+            <section class="lg:col-span-5 flex flex-col space-y-4 min-h-0">
+                <div class="bg-[#1e1f20] border border-[#2f3133] rounded-2xl p-5 flex flex-col flex-1 shadow-2xl">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-xs font-bold uppercase tracking-wider text-[#c4c7c5]">Source Asset Container</h2>
+                        <span class="text-[10px] font-medium text-slate-500 bg-slate-800/40 px-2 py-0.5 rounded-full">Matrix Layer</span>
+                    </div>
+
+                    <div id="dropZone" class="border border-dashed border-[#444746] hover:border-[#a8c7fa] rounded-xl p-6 text-center cursor-pointer transition-all bg-[#131314]/40 flex-1 flex flex-col justify-center items-center relative group">
+                        <input type="file" id="fileInput" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
+                        
+                        <div id="uploadPrompt" class="space-y-3 pointer-events-none transition-transform group-hover:scale-[1.01]">
+                            <div class="w-12 h-12 rounded-full bg-[#1e1f20] border border-[#2f3133] flex items-center justify-center mx-auto shadow-md">
+                                <svg class="w-5 h-5 text-[#a8c7fa]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H4a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-[#e3e3e3]">Upload or drop image document</p>
+                                <p class="text-[11px] text-[#757575] mt-1 font-mono">Supports: PNG, JPG format matrices</p>
+                            </div>
+                        </div>
+                        <img id="imagePreview" class="hidden w-full h-full max-h-[340px] object-contain rounded-lg shadow-xl border border-[#2f3133]" alt="Preview">
+                    </div>
+
+                    <button id="readBtn" disabled class="w-full mt-4 bg-[#2a2b2d] text-[#e3e3e3]/40 font-medium text-sm py-3 px-4 rounded-full cursor-not-allowed border border-[#3c4043]/30 shadow-lg transition-all text-center flex items-center justify-center space-x-2">
+                        <span>Execute Matrix Scan</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="lg:col-span-7 flex flex-col space-y-4 min-h-0">
+                <div class="bg-[#1e1f20] border border-[#2f3133] rounded-2xl p-5 flex flex-col flex-1 shadow-2xl overflow-hidden">
+                    
+                    <div class="grid grid-cols-3 gap-3 border-b border-[#2f3133] pb-4 mb-4 text-center">
+                        <div class="bg-[#131314]/50 border border-[#2f3133] py-2 px-3 rounded-xl">
+                            <div id="metricTotal" class="text-xl font-bold text-white">0</div>
+                            <div class="text-[9px] uppercase font-bold tracking-widest text-[#c4c7c5] mt-0.5">Isolated</div>
+                        </div>
+                        <div class="bg-[#131314]/50 border border-[#2f3133] py-2 px-3 rounded-xl">
+                            <div id="metricCorrected" class="text-xl font-bold text-[#f4b400]">0</div>
+                            <div class="text-[9px] uppercase font-bold tracking-widest text-[#c4c7c5] mt-0.5">Corrected</div>
+                        </div>
+                        <div class="bg-[#131314]/50 border border-[#2f3133] py-2 px-3 rounded-xl">
+                            <div id="metricUncertain" class="text-xl font-bold text-[#ea4335]">0</div>
+                            <div class="text-[9px] uppercase font-bold tracking-widest text-[#c4c7c5] mt-0.5">Uncertain</div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col flex-1 overflow-hidden">
+                        <div id="outputViewport" class="flex-1 flex flex-col justify-center items-center text-center p-6 bg-[#131314]/30 border border-dashed border-[#2f3133] rounded-xl overflow-y-auto">
+                            <div class="max-w-md space-y-4">
+                                <h3 class="text-3xl font-medium tracking-tight"><span class="gemini-gradient font-bold">Hello, User</span></h3>
+                                <p class="text-sm text-[#c4c7c5] leading-relaxed">
+                                    Load a visual asset model on the left card segment to parse text fields using an un-gated spellchecking matrix pipeline layer.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        const fileInput = document.getElementById('fileInput');
+        const imagePreview = document.getElementById('imagePreview');
+        const uploadPrompt = document.getElementById('uploadPrompt');
+        const readBtn = document.getElementById('readBtn');
+        const outputViewport = document.getElementById('outputViewport');
+        const dropZone = document.getElementById('dropZone');
+
+        const metricTotal = document.getElementById('metricTotal');
+        const metricCorrected = document.getElementById('metricCorrected');
+        const metricUncertain = document.getElementById('metricUncertain');
+
+        let targetFileAsset = null;
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                stageFileAsset(e.target.files[0]);
+            }
+        });
+
+        function stageFileAsset(file) {
+            targetFileAsset = file;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                imagePreview.src = e.target.result;
+                imagePreview.classList.remove('hidden');
+                uploadPrompt.classList.add('hidden');
+                
+                readBtn.disabled = false;
+                readBtn.className = "w-full mt-4 bg-[#1a73e8] hover:bg-[#1557b0] text-white font-medium text-sm py-3 px-4 rounded-full shadow-lg shadow-[#1a73e8]/20 transition-all text-center flex items-center justify-center space-x-2 cursor-pointer active:scale-[0.995]";
+            };
+            reader.readAsDataURL(file);
+        }
+
+        readBtn.addEventListener('click', async () => {
+            if (!targetFileAsset) return;
+
+            readBtn.disabled = true;
+            readBtn.className = "w-full mt-4 bg-[#2a2b2d] text-[#757575] font-medium text-sm py-3 px-4 rounded-full border border-[#3c4043]/30 cursor-not-allowed transition-all text-center flex items-center justify-center space-x-2";
+            readBtn.innerHTML = `<span>Running Inference Layer...</span>`;
+            
+            outputViewport.className = "flex-1 flex flex-col justify-center items-center space-y-3 bg-[#131314]/10 rounded-xl p-4";
+            outputViewport.innerHTML = `
+                <div class="w-6 h-6 border-2 border-[#a8c7fa] border-t-transparent rounded-full animate-spin"></div>
+                <p class="text-xs font-medium tracking-wide text-[#c4c7c5] animate-pulse">Evaluating character tracking arrays...</p>
+            `;
+
+            const formData = new FormData();
+            formData.append('file', targetFileAsset);
+
+            try {
+                const response = await fetch('/extract', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) throw new Error(`Execution error response token flag returned: ${response.status}`);
+                const payload = await response.json();
+                renderMetricsAndTranscription(payload);
+
+            } catch (err) {
+                console.error(err);
+                outputViewport.className = "flex-1 flex flex-col justify-center items-center text-[#ea4335] p-4 bg-[#131314]/50 border border-[#ea4335]/20 rounded-xl font-sans text-center space-y-2";
+                outputViewport.innerHTML = `
+                    <svg class="w-6 h-6 text-[#ea4335]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                    <p class="text-sm font-bold">Extraction Execution Faulted</p>
+                    <p class="text-xs text-slate-500 max-w-xs font-mono">${err.message}</p>
+                `;
+            } finally {
+                readBtn.disabled = false;
+                readBtn.className = "w-full mt-4 bg-[#1a73e8] hover:bg-[#1557b0] text-white font-medium text-sm py-3 px-4 rounded-full shadow-lg shadow-[#1a73e8]/20 transition-all text-center flex items-center justify-center space-x-2 cursor-pointer active:scale-[0.995]";
+                readBtn.innerHTML = `<span>Execute Matrix Scan</span>`;
+            }
+        });
+
+        function renderMetricsAndTranscription(data) {
+            outputViewport.innerHTML = '';
+            
+            if (!data || !data.length) {
+                outputViewport.className = "flex-1 flex flex-col justify-center items-center text-[#c4c7c5] p-4";
+                outputViewport.innerHTML = `<p class="text-sm font-medium">Scan absolute. Zero valid word bounding fields isolated inside matrix lines.</p>`;
+                metricTotal.innerText = '0';
+                metricCorrected.innerText = '0';
+                metricUncertain.innerText = '0';
+                return;
+            }
+
+            outputViewport.className = "flex-1 w-full space-y-2 overflow-y-auto pr-1 max-h-[440px] justify-start items-stretch p-1";
+            
+            let countTotal = data.length;
+            let countCorrected = 0;
+            let countUncertain = 0;
+
+            data.forEach(item => {
+                const decision = item.final_decision;
+                let cardBgClass = "bg-[#131314]/30 border-[#2f3133]";
+                let badgeHTML = `<span class="bg-[#1f2022] text-[#c4c7c5] text-[10px] font-medium px-2 py-0.5 rounded-full border border-[#3c4043]">Vision Normal</span>`;
+
+                if (decision.includes('→')) {
+                    countCorrected++;
+                    cardBgClass = "bg-[#2d281a]/40 border-[#f4b400]/20";
+                    badgeHTML = `<span class="bg-[#f4b400]/10 text-[#f4b400] text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#f4b400]/20">Corrected</span>`;
+                } else if (decision.includes('[UNCERTAIN]')) {
+                    countUncertain++;
+                    cardBgClass = "bg-[#301c1c]/40 border-[#ea4335]/20";
+                    badgeHTML = `<span class="bg-[#ea4335]/10 text-[#ea4335] text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#ea4335]/20">Uncertain</span>`;
+                }
+
+                const itemRow = document.createElement('div');
+                itemRow.className = `border p-3.5 flex justify-between items-center rounded-xl transition-all duration-150 hover:bg-[#2a2b2d]/30 ${cardBgClass}`;
+                itemRow.innerHTML = `
+                    <div class="space-y-0.5 pr-4 min-w-0 flex-1 text-left">
+                        <div class="text-[10px] text-slate-500 font-mono tracking-wide">
+                            [RAW: "${item.raw}" &bull; CONF: ${item.confidence}]
+                        </div>
+                        <div class="text-sm font-medium text-[#e3e3e3] truncate">${decision}</div>
+                    </div>
+                    <div class="flex-shrink-0">${badgeHTML}</div>
+                `;
+                outputViewport.appendChild(itemRow);
+            });
+
+            metricTotal.innerText = countTotal;
+            metricCorrected.innerText = countCorrected;
+            metricUncertain.innerText = countUncertain;
+        }
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropZone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                dropZone.classList.add('border-[#a8c7fa]', 'bg-[#1a73e8]/5');
+            }, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                dropZone.classList.remove('border-[#a8c7fa]', 'bg-[#1a73e8]/5');
+            }, false);
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            const dt = e.dataTransfer;
+            if (dt.files.length > 0) {
+                stageFileAsset(dt.files[0]);
+            }
+        });
+    </script>
+</body>
+</html>
