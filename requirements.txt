@@ -1,0 +1,9 @@
+easyocr
+torch
+torchvision
+opencv-python-headless
+pyspellchecker
+flask
+werkzeug
+gunicorn
+numpy
